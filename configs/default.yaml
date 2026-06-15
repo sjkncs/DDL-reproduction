@@ -1,0 +1,93 @@
+# DDL 默认训练配置 | DDL Default Training Configuration
+# 基于 Deep Delta Learning 论文超参数 | Based on Deep Delta Learning paper hyperparameters
+
+# ============================================================
+# 模型配置 | Model Configuration
+# ============================================================
+model:
+  # 模型类型: ddl_transformer 或 standard_transformer
+  # Model type: ddl_transformer or standard_transformer
+  type: ddl_transformer
+  # 嵌入维度 | Embedding dimension
+  embed_dim: 512
+  # Transformer 块数量 | Number of transformer blocks
+  depth: 6
+  # 注意力头数 | Number of attention heads
+  num_heads: 8
+  # MLP 隐藏维度与嵌入维度的比值 | MLP hidden/embed dim ratio
+  mlp_ratio: 4.0
+  # 词汇表大小 | Vocabulary size
+  vocab_size: 10000
+  # 最大序列长度 | Maximum sequence length
+  max_seq_len: 512
+  # DDL 门控隐藏维度 | DDL gate hidden dimension
+  gate_hidden_dim: 128
+  # DDL 门控激活函数: sigmoid 或 tanh | DDL gate activation: sigmoid or tanh
+  gate_activation: sigmoid
+  # DDL target 函数类型: linear 或 mlp | DDL target function type: linear or mlp
+  target_type: mlp
+  # Dropout 率 | Dropout rate
+  dropout: 0.1
+
+# ============================================================
+# 训练超参数 | Training Hyperparameters
+# ============================================================
+train:
+  # 总训练轮数 | Total training epochs
+  epochs: 30
+  # 预热轮数 | Warmup epochs
+  warmup_epochs: 3
+  # 全局批次大小 | Global batch size
+  batch_size: 32
+  # 基础学习率 | Base learning rate
+  lr: 0.0003
+  # 最终学习率 (余弦退火终点) | Final LR (cosine annealing endpoint)
+  min_lr: 1.0e-06
+  # 权重衰减 | Weight decay
+  weight_decay: 0.01
+  # 随机种子 | Random seed
+  seed: 42
+  # 梯度裁剪范数 | Gradient clipping norm (0 = disabled)
+  clip_grad: 1.0
+  # 混合精度训练 | Mixed precision training (fp16, bf16, none)
+  precision: none
+  # 优化器 | Optimizer (adamw)
+  optimizer: adamw
+
+# ============================================================
+# 数据配置 | Data Configuration
+# ============================================================
+data:
+  # 数据模式: synthetic 或 wikitext2
+  # Data mode: synthetic or wikitext2
+  mode: synthetic
+  # 合成数据样本数 | Synthetic data sample count
+  num_samples: 50000
+  # 序列长度 | Sequence length
+  seq_len: 128
+  # 数据加载线程数 | Number of data loading workers
+  num_workers: 0
+
+# ============================================================
+# 日志与检查点 | Logging & Checkpointing
+# ============================================================
+logging:
+  # 输出目录 | Output directory
+  output_dir: ./output
+  # 日志打印频率（步数）| Print log frequency (steps)
+  print_freq: 50
+  # 保存检查点频率（轮数）| Save checkpoint frequency (epochs)
+  save_freq: 5
+  # 使用 TensorBoard | Use TensorBoard
+  use_tensorboard: false
+  # TensorBoard 日志目录 | TensorBoard log directory
+  tensorboard_dir: ./output/tensorboard
+
+# ============================================================
+# 评估配置 | Evaluation Configuration
+# ============================================================
+eval:
+  # 评估批次大小 | Evaluation batch size
+  batch_size: 64
+  # 门控分布直方图 bin 数 | Gate distribution histogram bins
+  gate_hist_bins: 50
